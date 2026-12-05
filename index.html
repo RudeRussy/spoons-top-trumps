@@ -4,6 +4,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="favicon-512.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SPOONS TOP TRUMPS ARCADE</title>
@@ -13,7 +14,10 @@
 <meta http-equiv="Expires" content="0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Spoons Top Trumps ARCADE">
-<meta property="og:description" content="201 real Wetherspoons menu items. 6 stats. Arcade waves, win streaks, the Landlord. Highest wins — except Price and Regret, where lower wins.">
+<meta property="og:description" content="210 real Spoons menu items. 6 stats. Arcade waves, win streaks, the Landlord. Highest wins — except Price and Regret, where lower wins.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Spoons Top Trumps ARCADE">
+<meta name="twitter:description" content="210 real Spoons menu items. 6 stats. Arcade waves, win streaks, the Landlord. Highest wins — except Price and Regret, where lower wins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -1046,7 +1050,7 @@ body.bonus-live .screen:not(.bonus-fullscreen){
 
 .shitter-pile span{
   display:inline-block;
-  animation:turdBob 2.6s ease-in-out infinite;
+  animation:pileBob 2.6s ease-in-out infinite;
 }
 
 .shitter-pile span:nth-child(2){
@@ -3316,7 +3320,7 @@ header#hud .score > *{
 from{text-shadow:0 0 10px rgba(255,213,77,.4)} to{text-shadow:0 0 26px rgba(255,213,77,.9)}
 }
 
-@keyframes turdBob{
+@keyframes pileBob{
 0%,100%{ transform:translateY(0) rotate(-2deg);} 50%{ transform:translateY(-6px) rotate(2deg);}
 }
 
@@ -4040,7 +4044,7 @@ header#hud .score > *:not(#scoreChip):not(.combo):not(#bonusPill){
   filter:grayscale(.6);
 }
 
-/* ---------- TURD INVADERS (faithful 1978 arcade rebuild) ---------- */
+/* ---------- MENU INVADERS (faithful 1978 arcade rebuild) ---------- */
 .fi-wrap{
   display:flex;
   flex-direction:column;
@@ -4878,6 +4882,7 @@ html, body{ overflow-x:clip; }
         <div class="skill-sheet-name" id="skillSheetName">FART OFF</div>
         <div class="skill-sheet-desc" id="skillSheetDesc"></div>
         <div class="skill-sheet-progress"><i class="pips" id="skillSheetPips"></i><span id="skillSheetHow"></span></div>
+        <button id="skillSheetPlay" class="btn btn-cream" style="margin-top:10px;width:100%;">PLAY THIS GAME ▶</button>
       </div>
     </div>
     <div class="table">
@@ -5231,14 +5236,14 @@ html, body{ overflow-x:clip; }
   </section>
 
 
-  <!-- TURD INVADERS -->
+  <!-- MENU INVADERS -->
   <section id="screen-fartinvaders" class="screen hidden bonus-fullscreen">
     <div class="bonus-wrap fi-wrap">
-      <div class="bonus-tag">TURD INVADERS</div>
+      <div class="bonus-tag">MENU INVADERS</div>
       <div class="bonus-back" id="fiBack">BACK / BANK</div>
-      <h2>🍆 TURD INVADERS 🍆</h2>
+      <h2>🚀 MENU INVADERS 🚀</h2>
       <div class="fi-boss-banner" id="fiBossBanner"></div>
-      <p class="bonus-sub" id="fiSub">Slide to steer your cock cannon. Blast the turd army before they land. One life. No second chances.</p>
+      <p class="bonus-sub" id="fiSub">Slide to steer the cannon. Blast the menu army before they land. One life. No second chances.</p>
       <div class="fi-topbar" id="fiTopbar">SCORE 0 · WAVE 1 · BANKED 0</div>
       <div class="fi-canvas-wrap" id="fiCanvasWrap">
         <canvas class="fi-canvas" id="fiCanvas"></canvas>
@@ -5247,7 +5252,7 @@ html, body{ overflow-x:clip; }
       <p class="fi-hint" id="fiHint">TAP LEFT / RIGHT SIDE OF THE BOG TO MOVE · TAP ANYWHERE TO FIRE · BANK &amp; WALK CASHES OUT</p>
       <div class="fi-controls">
         <button class="fi-btn" id="fiLeft" aria-label="Move left"><span class="fi-btn-label">LEFT</span>◀</button>
-        <button class="fi-btn fi-fire" id="fiFire" aria-label="Fire"><span class="fi-btn-label">FIRE JIZZ</span>🔥</button>
+        <button class="fi-btn fi-fire" id="fiFire" aria-label="Fire"><span class="fi-btn-label">FIRE</span>🔥</button>
         <button class="fi-btn" id="fiRight" aria-label="Move right">▶<span class="fi-btn-label">RIGHT</span></button>
         <button class="fi-btn fi-walk" id="fiWalk" aria-label="Bank and walk">🚶<span class="fi-btn-label">BANK &amp; WALK</span></button>
       </div>
@@ -5537,7 +5542,7 @@ const REWARDS = {
   });
 
   /* ---------- build stamp: bulletproof self-heal ---------- */
-  const BUILD_STAMP = 'fi-fixedstep-92-r110';
+  const BUILD_STAMP = 'menu-invaders-sfw-93-r111';
   try {
     const seen = localStorage.getItem("spoons_build");
     if (seen && seen !== BUILD_STAMP){
@@ -5559,7 +5564,7 @@ const REWARDS = {
       .then(function(txt){
         __buildCheckBusy = false;
         if (!txt) return;
-        var m = txt.match(/BUILD_STAMP\s*=\s*"([^"]+)"/);
+        var m = txt.match(/BUILD_STAMP\s*=\s*["']([^"']+)["']/);
         var live = m && m[1];
         if (live && live !== BUILD_STAMP && live !== "LOCAL"){
           // new build on the server — reload once, remember so we don't loop
@@ -6204,7 +6209,7 @@ function nextTrackIdx(){ // random next, never the same SONG in a row (ext+short
       } catch(e){ this.fiShot(); }
     },
     fiShot(){
-      // Turd Invaders cannon: round-robin clone pool so rapid taps overlap cleanly on iOS
+      // Menu Invaders cannon: round-robin clone pool so rapid taps overlap cleanly on iOS
       try {
         // r104 (Kimi): NEVER preload inside a touch handler — blocks iOS UI thread.
         // Pool is warmed post-paint by openFartInvaders/fiMidGameStart.
@@ -6967,6 +6972,21 @@ async function boardRead(){
 async function boardWrite(doc){
   const payload = encodeURIComponent(JSON.stringify({ players: doc.players, pubs: doc.pubs || {} }));
   if (BOARD_WRITE.length + payload.length > 7000) {
+    // Losing the pub table is worse than losing the tail of the player table: keep every pub
+    // and trim players by rank until it fits, then fall back to the old behaviour.
+    const pubsAll = doc.pubs || {};
+    const ranked = Object.entries(doc.players || {}).sort((a, b) => (b[1].elo || 0) - (a[1].elo || 0));
+    for (const limit of [60, 40, 25]) {
+      if (ranked.length <= limit && limit !== 60) continue;
+      const trimmed = encodeURIComponent(JSON.stringify({ players: Object.fromEntries(ranked.slice(0, limit)), pubs: pubsAll }));
+      if (BOARD_WRITE.length + trimmed.length <= 7000) {
+        const rt = await spoonsFetch(BOARD_WRITE + trimmed, { cache: "no-store" });
+        if (!rt.ok) throw new Error("write " + rt.status);
+        const jt = await rt.json().catch(() => null);
+        if (!jt || jt.status !== 1) throw new Error("write rejected");
+        return true;
+      }
+    }
     const slim = encodeURIComponent(JSON.stringify({ players: doc.players, pubs: {} }));
     if (BOARD_WRITE.length + slim.length <= 7000){
       const r0 = await spoonsFetch(BOARD_WRITE + slim, { cache: "no-store" });
@@ -7802,7 +7822,7 @@ function startGame(mode){
     const __pub = Spoons.myPub();
     if (__pub && !Spoons.getChunkSync(__pub.f)) Spoons.loadChunk(__pub.f).then(() => Spoons.applyOverlaySync()).catch(() => {});
   }
-  const M = MODES[mode];
+  const M = MODES[mode] || MODES.arcade;
   game.playerDeck = []; game.aiDeck = []; game.pot = []; game.bag = [];
   game.turnOwner = "player"; game.statKey = null;
   game.score = 0; game.streak = 0; game.foOffered = false; game.brOffered = false; game.fiOffered = false; game.quizOffered = false; game.c3Offered = false; game.gtOffered = false; game.whackaOffered = false; game.crapmanOffered = false; game.bwOffered = false; game.pintstackOffered = false; game.jukeboxOffered = false; pendingBonus.queue.length = 0; game.paused = false;; game.bestStreak = 0; game.biggestPot = 0;
@@ -8036,7 +8056,6 @@ function resolveRound(){
     if (game.waveDrops < 2 && (Math.random() < 0.25 || (game.aiDeck.length === 0 && game.waveDrops === 0))){
       doMysteryDrop();
     }
-    if (game.streak >= 2) AudioFX.bacon(game.streak);
     AudioFX.win(game.streak); shake("shake-soft");
   } else if (winner === "ai"){
     game.streak = 0;
@@ -8079,7 +8098,7 @@ function resolveRound(){
       // Infinite-wave support: if player deck is running low, top it up from the bag so deep runs stay alive.
       if (game.playerDeck.length < 3){ const topUp = Math.min(6 - game.playerDeck.length, 6); game.playerDeck = game.playerDeck.concat(drawFromBag(topUp)); }
       // Wave 8+ survival bonus: a fresh card for clearing the wave.
-      if (oldWave >= 8){ game.playerDeck.push(drawFromBag(1)[0]); bonusToast("🛟 WAVE " + oldWave + " SURVIVAL BONUS · +1 CARD"); }
+      if (oldWave >= 8){ const bonusCard = drawFromBag(1)[0]; if (bonusCard){ game.playerDeck.push(bonusCard); bonusToast("🛟 WAVE " + oldWave + " SURVIVAL BONUS · +1 CARD"); } }
       const stage = stageForWave(game.wave);
       const stagePool = cardsForStage(stage);
       // sweep: leftover AI cards from the previous stage go back to the bag
@@ -8160,7 +8179,7 @@ function endGame(){
   if (game.pvp.remote && game.pvp.role === "host"){ endRemoteGame(); return; }
   closeRewardScreen();
   AudioFX.over();
-  const mode = game.mode, M = MODES[mode];
+  const mode = game.mode, M = MODES[mode] || MODES.arcade;
   const duel = M.duel;
   const you = game.playerDeck.length;
   const ai = game.aiDeck.length;
@@ -8658,7 +8677,7 @@ function cardFaceHTML(card, opts){
   const diet = card.diet === "VG" ? '<span class="diet-chip">VG</span>'
     : card.diet === "V" ? '<span class="diet-chip v">V</span>' : "";
   const gold = card.__gold ? " gold" : "";
-  const badge = card.__gold ? '<div class="gold-stat-badge">+' + Math.round((card.__boostedValue / (st.get(card)||1) - 1) * 100) + '% ' + (statByKey(card.__boostedStat)?.label || card.__boostedStat).toUpperCase() + '</div>' : "";
+  const badge = card.__gold ? '<div class="gold-stat-badge">+' + Math.round((card.__boostedValue / ((statByKey(card.__boostedStat)?.get(card))||1) - 1) * 100) + '% ' + (statByKey(card.__boostedStat)?.label || card.__boostedStat).toUpperCase() + '</div>' : "";
   const deal = opts.deal ? " deal" : "";
   return '<article class="card' + gold + '">' + badge +
     '<div class="card-anim' + deal + '">' +
@@ -9454,6 +9473,7 @@ function openBogRoll(){
   br.on = true; br.busy = false; br.cleared = 0; br.banked = 0; br.safe = 0;
   el("brCleared").textContent = "0"; el("brBanked").textContent = "0"; el("brSafe").textContent = "0";
   brRender(); brLog("PICK A BOG. PRAY HARD. HOSE YOUR SHOES LATER.");
+  brShow(true);
 }
 let _toastTimer = null;
 let _stripTimer = null;
@@ -9608,6 +9628,7 @@ var C3_EMO = ["🍺","🥧","🍛","🚬","🧦"];
 function c3Show(v){ var s=el("screen-carpet3"); if(s) s.classList.toggle("hidden",!v); updateBodyLock(); }
 function c3MidGameStart(){
   AudioFX.stopMusic();
+  if (typeof c3 !== "undefined" && c3 && c3.timer) clearInterval(c3.timer);
   c3 = {on:true, score:0, tLeft:30, timer:null, grid:[], sel:-1, done:false};
   el("c3Score").textContent="0"; el("c3Time").textContent="30"; el("c3Verdict").textContent="";
   c3Show(true);
@@ -9631,11 +9652,30 @@ function c3Tap(i){
   if (c3.sel === i){ c3.sel=-1; return; }
   var tmp = c3.grid[c3.sel]; c3.grid[c3.sel] = c3.grid[i]; c3.grid[i] = tmp;
   c3.sel = -1;
-  // resolve matches: any run of 3 (rows, by index math) scores
+  // resolve matches: horizontal runs inside a row, vertical runs inside a column.
+  // The old scan walked the flat 30-tile array, so it never saw a vertical line (a real match paid
+  // nothing) and it paid out for three equal tiles straddling a row break (indices 5,6,7).
   var before = c3.score;
-  for (var r=0;r<c3.grid.length-2;r++){
-    if (c3.grid[r]===c3.grid[r+1] && c3.grid[r+1]===c3.grid[r+2]){
-      c3.score += 120; c3.grid[r]=Math.floor(Math.random()*5); c3.grid[r+1]=Math.floor(Math.random()*5); c3.grid[r+2]=Math.floor(Math.random()*5); AudioFX.win(2); if (c3.score % 360 === 0){ bonusParticles(0, -window.innerHeight*0.12, {color:"#e3b23c", count:14, type:"sparkle", fixed:true}); shake("shake-soft"); }
+  var C3_COLS = 6, C3_ROWS = Math.floor(c3.grid.length / C3_COLS);
+  function c3Pay(){
+    c3.score += 120; AudioFX.win(2);
+    if (c3.score % 360 === 0){ bonusParticles(0, -window.innerHeight*0.12, {color:"#e3b23c", count:14, type:"sparkle", fixed:true}); shake("shake-soft"); }
+  }
+  function c3Clear(i){ c3.grid[i] = Math.floor(Math.random()*5); }
+  for (var rw=0; rw<C3_ROWS; rw++){
+    for (var cc=0; cc<C3_COLS-2; cc++){
+      var hx = rw*C3_COLS + cc;
+      if (c3.grid[hx]===c3.grid[hx+1] && c3.grid[hx+1]===c3.grid[hx+2]){
+        c3Pay(); c3Clear(hx); c3Clear(hx+1); c3Clear(hx+2);
+      }
+    }
+  }
+  for (var cv=0; cv<C3_COLS; cv++){
+    for (var rv=0; rv<C3_ROWS-2; rv++){
+      var vy = rv*C3_COLS + cv;
+      if (c3.grid[vy]===c3.grid[vy+C3_COLS] && c3.grid[vy+C3_COLS]===c3.grid[vy+2*C3_COLS]){
+        c3Pay(); c3Clear(vy); c3Clear(vy+C3_COLS); c3Clear(vy+2*C3_COLS);
+      }
     }
   }
   el("c3Score").textContent = c3.score;
@@ -9657,6 +9697,7 @@ var GT_LABELS = ["CUBICLE 1","CUBICLE 2","CUBICLE 3","URINAL ROW"];
 function gtShow(v){ var s=el("screen-gents"); if(s) s.classList.toggle("hidden",!v); updateBodyLock(); }
 function gtMidGameStart(){
   AudioFX.stopMusic();
+  if (typeof gt !== "undefined" && gt && gt.timer) clearInterval(gt.timer);
   gt = {on:true, served:0, miss:0, tLeft:25, timer:null, doors:[], freeIdx:0, done:false};
   el("gtServed").textContent="0"; el("gtMiss").textContent="0"; el("gtTime").textContent="25"; el("gtVerdict").textContent="";
   gtShow(true); gtShuffle();
@@ -9956,6 +9997,7 @@ function bwBeginStroke(e){
   const pos = bwPointerPos(e);
   const stroke = { pts:[{x:pos.x, y:pos.y, t:performance.now()}], color:bwInkColor(), width:3.5 };
   bw.strokes.push(stroke);
+  if (bw.strokes.length > 400) bw.strokes.splice(0, bw.strokes.length - 400);
   AudioFX.click();
 }
 function bwMoveStroke(e){
@@ -11092,7 +11134,7 @@ function cmDraw(){
   for (const p of cm.particles){
     ctx.globalAlpha = Math.min(1, p.t);
     ctx.fillStyle = p.color || "#e8d9b0";
-    ctx.fillRect(p.x * ts - 2, p.y * ts - 2, 4, 4);
+    ctx.fillRect(ox + p.x * ts - 2, oy + p.y * ts - 2, 4, 4);
   }
   ctx.globalAlpha = 1;
   for (const t of cm.texts){
@@ -11938,11 +11980,13 @@ function fiMovePlayer(dir, dt){
   FI.playerX = Math.max(pad, Math.min(fi.width - pad, FI.playerX));
 }
 
+function buzz(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
 function fiFire(){
   if (!fi.on || FI.over) return;
   const now = performance.now();
   if (now - FI.lastShot < FI.shotCooldown) return;
   FI.lastShot = now;
+  buzz(8);
   /* r107: single-element retrigger — cuts the previous shot mid-play instead of
      stacking a new mp3 decode (the r102-r105 pile-up), silent-switch safe */
   fiSfxRetrigger("shot", "sfx/fart-s1.mp3", 1.5 + Math.random() * 0.25, 0.85);
@@ -11956,6 +12000,7 @@ function fiFire(){
 function fiDie(reason){
   if (FI.over) return;
   FI.lives--;
+  buzz([24,36,24]);
   if (FI.lives > 0){
     FI.bombs = [];
     for (const inv of FI.invaders){ if (inv.dive){ inv.dive = 0; inv.x = inv.baseX; inv.y = inv.baseY; } }
@@ -11973,7 +12018,7 @@ function fiDie(reason){
   fiSplatterFull();
   fi.banked = Math.floor((FI.score + FI.wave * 25) / 2);
   const banner = el("fiBossBanner");
-  if (banner){ banner.textContent = (reason || "THE TURDS TOOK THE BOG") + " — BANKED " + fi.banked; banner.classList.add("show"); }
+  if (banner){ banner.textContent = (reason || "THE MENU TOOK THE BOG") + " — BANKED " + fi.banked; banner.classList.add("show"); }
   setTimeout(() => {
     if (banner) banner.classList.remove("show");
     if (fi.mid) fiMidGameEnd(false);
@@ -11988,7 +12033,8 @@ function fiWaveCleared(){
   FI.cleared = true;
   const bonus = 50 * FI.wave;
   FI.score += bonus; fi.score += bonus;
-  fiCombo("WAVE " + FI.wave + " FLUSHED +" + bonus);
+  fiCombo("WAVE " + FI.wave + " CLEARED +" + bonus);
+  buzz([10,20,10,20,40]);
   FI.wave++; fi.wave = FI.wave;
   fiTopbar();
   setTimeout(() => {
@@ -12011,8 +12057,8 @@ function fiCombo(txt){
 }
 function fiMilestone(score){
   const lines = {
-    50: "NICE SPRAY!", 100: "COCK CANNON HEATING UP!", 200: "TURD TIDE TURNING!",
-    350: "ARSE APOCALYPSE!", 500: "LEGENDARY GUFFSMITH!", 750: "THE BOG BOWS BEFORE YOU!",
+    50: "NICE SHOT!", 100: "CANNON HEATING UP!", 200: "TIDE TURNING!",
+    350: "DINNER APOCALYPSE!", 500: "LEGENDARY GUFFSMITH!", 750: "THE BOG BOWS BEFORE YOU!",
     1000: "GOD-EMPEROR OF FART!"
   };
   const k = Object.keys(lines).map(Number).filter(n => score >= n && !FI.milestones[n]).pop();
@@ -12097,7 +12143,7 @@ function fiStep(dt){
   fiParticles(dt);
   // lose: invaders reached the bottom line
   if (FI.invuln <= 0) for (const inv of FI.invaders){
-    if (inv.alive && inv.y + inv.h/2 >= fi.height - FI.playerH - 16){ fiDie("THE TURDS LANDED"); return; }
+    if (inv.alive && inv.y + inv.h/2 >= fi.height - FI.playerH - 16){ fiDie("THE INVADERS LANDED"); return; }
   }
   fiTopbar();
   fiWaveCleared();
@@ -12156,7 +12202,7 @@ function fiDivers(dt){
       FI.bombs.push({ x: inv.x, y: inv.y + inv.h/2, vy: fi.height * 0.006, alive: true });
     }
     if (FI.invuln <= 0 && (inv.y >= fi.height - FI.playerH - 16 || (Math.abs(inv.x - FI.playerX) < FI.playerW && inv.y > fi.height * 0.82))){
-      fiDie("A TURD KAMIKAZED YOUR COCK");
+      fiDie("THE DIVERS GOT YOU");
       return;
     }
   }
@@ -12208,7 +12254,7 @@ function fiBombs(dt){
     b.y += b.vy;
     if (b.y > fi.height){ FI.bombs.splice(i,1); continue; }
     if (FI.invuln <= 0 && Math.abs(b.x - FI.playerX) < FI.playerW/2 + 4 && Math.abs(b.y - (fi.height - FI.playerH/2)) < FI.playerH/2 + 6){
-      fiDie("DIRECT HIT ON THE COCK");
+      fiDie("DIRECT HIT ON THE CANNON");
       return;
     }
     for (const s of FI.shields){
@@ -12240,6 +12286,7 @@ function fiBullets(dt){
         FI.score += FI.boss.pts; fi.score += FI.boss.pts;
         fiCombo("LANDLORD CLEARED! +" + FI.boss.pts);
         fiSplatterFull();
+        buzz([30,50,30]);
         FI.boss.alive = false;
       }
       hit = true;
@@ -12254,9 +12301,10 @@ function fiBullets(dt){
           FI.score += inv.pts; fi.score += inv.pts;
           fiRowDie(inv.row);
           const isDiver = inv.dive;
-          fiSplatParticles(inv.x, inv.y, fiTurdColor(inv.type), isDiver ? 14 : 10, isDiver);
+          fiSplatParticles(inv.x, inv.y, fiAlienColor(inv.type), isDiver ? 14 : 10, isDiver);
           fiMilestone(FI.score);
           fiSpeedUp();
+          buzz(14);
           hit = true;
           break;
         }
@@ -12292,8 +12340,9 @@ function fiSpeedUp(){
   const factor = 1 + (total - alive) / total * 1.8;
   FI.stepInterval = Math.max(140, Math.floor((850 - (FI.wave - 1) * 80) / factor));
 }
-function fiTurdColor(type){
-  return type === "squatter" ? "#8d6e63" : type === "medium" ? "#6d4c41" : "#4e342e";
+const FI_ALIEN_ART = { squatter: "🍔", medium: "🍕", big: "🍟" };
+function fiAlienColor(type){
+  return type === "squatter" ? "#c98a4b" : type === "medium" ? "#e07b39" : "#e8c15a";
 }
 function fiSplatParticles(x, y, color, count, big){
   if (FI.particles.length > 120) FI.particles.length = 90;
@@ -12350,7 +12399,7 @@ function fiRender(){
     ctx.putImageData(s.img, s.x, s.y);
   }
 
-  // player: cartoon cock-and-bollocks
+  // player: arcade cannon — classic 1978 space-invaders style (SFW rebuild r111)
   const cx = FI.playerX, cy = fi.height - FI.playerH/2 - 8;
   const jiggleX = Math.sin(FI.playerJiggle * 1.2) * 3;
   const recoilY = FI.ballRecoil;
@@ -12360,45 +12409,46 @@ function fiRender(){
   ctx.strokeStyle = "#1a1a1a";
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  // shaft (cartoon cock)
-  const shaftW = FI.playerW * 0.32, shaftH = FI.playerH * 0.85;
-  ctx.fillStyle = "#f4c2c2";
+  const cw = FI.playerW, ch = FI.playerH;
+  // barrel
+  ctx.fillStyle = "#d8dee6";
   ctx.beginPath();
-  ctx.roundRect(-shaftW/2, -shaftH/2, shaftW, shaftH, 6);
+  ctx.roundRect(-cw*0.09, -ch*0.78, cw*0.18, ch*0.8, 3);
   ctx.fill(); ctx.stroke();
-  // bellend
-  ctx.fillStyle = "#e8a8a8";
+  // turret dome
+  ctx.fillStyle = "#e9e2d0";
   ctx.beginPath();
-  ctx.ellipse(0, -shaftH/2 - 5, shaftW*0.7, 7, 0, 0, Math.PI*2);
+  ctx.arc(0, ch*0.12, cw*0.3, Math.PI, 0);
+  ctx.closePath();
   ctx.fill(); ctx.stroke();
-  // muzzle flash when jiggling
+  // base
+  ctx.fillStyle = "#c9bfa8";
+  ctx.beginPath();
+  ctx.roundRect(-cw*0.5, ch*0.1, cw, ch*0.36, 5);
+  ctx.fill(); ctx.stroke();
+  // muzzle flash when firing
   if (FI.playerJiggle > 5){
     ctx.fillStyle = "rgba(255,255,255,.85)";
     ctx.beginPath();
-    ctx.arc(0, -shaftH/2 - 12, 7 + Math.random()*5, 0, Math.PI*2);
+    ctx.arc(0, -ch*0.84, 7 + Math.random()*5, 0, Math.PI*2);
     ctx.fill();
   }
-  // bollocks (two recoil balls)
-  const ballR = FI.playerW * 0.22;
-  ctx.fillStyle = "#e6b8b8";
-  ctx.beginPath(); ctx.arc(-ballR*0.9, shaftH/2 - ballR*0.3 + recoilY*0.5, ballR, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(ballR*0.9, shaftH/2 - ballR*0.3 + recoilY*0.5, ballR, 0, Math.PI*2); ctx.fill(); ctx.stroke();
   ctx.restore();
 
-  // jizz bolts
+  // cannon bolts
   for (const b of FI.bullets){
     ctx.drawImage(fiBulletSprite(), b.x - 8, b.y - 12); // r106: lazy build, was null-var drawImage throw
   }
 
-  // bombs (turd drops)
+  // bombs
   for (const b of FI.bombs){
     ctx.drawImage(fiBombSprite(), b.x - 8, b.y - 8);
   }
 
-  // invaders (turds)
+  // invaders (menu items)
   for (const inv of FI.invaders){
     if (!inv.alive) continue;
-    ctx.drawImage(fiTurdSprite(inv.type, inv.w, inv.h), inv.x - inv.w/2, inv.y - inv.h/2 + (inv.frame ? -2 : 0), inv.w, inv.h);
+    ctx.drawImage(fiAlienSprite(inv.type, inv.w, inv.h), inv.x - inv.w/2, inv.y - inv.h/2 + (inv.frame ? -2 : 0), inv.w, inv.h);
   }
 
   // ufo (golden nugget)
@@ -12443,7 +12493,7 @@ function fiRender(){
   }
 }
 
-let FI_TURD_SPRITES = {};
+let FI_ALIEN_SPRITES = {};
 let FI_BULLET_SPRITE = null;
 let FI_BOMB_SPRITE = null;
 let FI_UFO_SPRITE = null;
@@ -12489,61 +12539,38 @@ function fiBulletSprite(){
   FI_BULLET_SPRITE = cv;
   return cv;
 }
-function fiTurdSprite(type, w, h){
+function fiAlienSprite(type, w, h){
   w = w || 34; h = h || 25; // fallback for legacy callers
   const key = type + "|" + Math.round(w) + "x" + Math.round(h);
-  if (FI_TURD_SPRITES[key]) return FI_TURD_SPRITES[key];
+  if (FI_ALIEN_SPRITES[key]) return FI_ALIEN_SPRITES[key];
   const S = 2; // 2x supersample: crisp but cheap 1:2 blit
   const cv = document.createElement("canvas");
   cv.width = Math.max(4, Math.round(w * S)); cv.height = Math.max(4, Math.round(h * S));
   const c2 = cv.getContext("2d");
   c2.setTransform(S, 0, 0, S, cv.width/2, cv.height/2);
-  fiDrawTurdPath(c2, type, w, h);
-  FI_TURD_SPRITES[key] = cv;
+  fiDrawAlienPath(c2, type, w, h);
+  FI_ALIEN_SPRITES[key] = cv;
   return cv;
 }
-function fiDrawTurd(ctx, type, w, h){
-  const spr = fiTurdSprite(type, w, h);
+function fiDrawAlien(ctx, type, w, h){
+  const spr = fiAlienSprite(type, w, h);
   if (spr){ ctx.drawImage(spr, -w/2, -h/2, w, h); return; }
-  fiDrawTurdPath(ctx, type, w, h);
+  fiDrawAlienPath(ctx, type, w, h);
 }
-function fiDrawTurdPath(ctx, type, w, h){
-  // 2020-style cartoon turd: lumpy swirly shape with face
-  ctx.fillStyle = fiTurdColor(type);
-  ctx.strokeStyle = "rgba(0,0,0,.35)";
-  ctx.lineWidth = 1.5;
-  const sc = type === "squatter" ? 0.75 : type === "medium" ? 0.9 : 1.0;
-  const rw = w * sc, rh = h * sc;
-  ctx.beginPath();
-  ctx.ellipse(0, rh*0.25, rw*0.35, rh*0.28, 0, 0, Math.PI*2);
-  ctx.ellipse(0, -rh*0.05, rw*0.28, rh*0.22, 0, 0, Math.PI*2);
-  ctx.ellipse(0, -rh*0.28, rw*0.18, rh*0.14, 0, 0, Math.PI*2);
-  ctx.fill(); ctx.stroke();
-  // eyes
-  ctx.fillStyle = "#fff";
-  ctx.beginPath(); ctx.arc(-rw*0.12, -rh*0.1, rw*0.07, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(rw*0.12, -rh*0.1, rw*0.07, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#111";
-  ctx.beginPath(); ctx.arc(-rw*0.1, -rh*0.08, rw*0.03, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(rw*0.14, -rh*0.08, rw*0.03, 0, Math.PI*2); ctx.fill();
-  // mouth / detail
-  ctx.strokeStyle = "#3e2723";
-  ctx.beginPath();
-  if (type === "squatter"){
-    ctx.arc(0, rh*0.05, rw*0.1, 0, Math.PI);
-  } else if (type === "medium"){
-    ctx.moveTo(-rw*0.1, rh*0.08); ctx.lineTo(rw*0.1, rh*0.08);
-  } else {
-    ctx.arc(0, rh*0.1, rw*0.12, 0, Math.PI, true);
-  }
-  ctx.stroke();
+function fiDrawAlienPath(ctx, type, w, h){
+  // menu-item emoji alien (SFW rebuild r111): burgers, pizzas and chips
+  const art = FI_ALIEN_ART[type] || "🍔";
+  ctx.font = Math.round(h * 1.05) + "px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(art, 0, h * 0.05);
 }
 
 function fiEnd(won){
   fiShow(false);
   showScreen("table");
-  if (won) addScore(fi.banked, "TURD INVADERS BANKED", "banked " + fi.banked + " from the bog");
-  setVerdict('<div class="verdict-line ' + (won ? "win" : "lose") + '">' + (won ? "🍆 TURD INVADERS CLEARED — BANKED " + fi.banked : "🍆 TURD INVADERS OVER — BANKED " + fi.banked) + '</div><div class="verdict-sub">TABLE RESUMES</div>');
+  if (won) addScore(fi.banked, "MENU INVADERS BANKED", "banked " + fi.banked + " from the menu");
+  setVerdict('<div class="verdict-line ' + (won ? "win" : "lose") + '">' + (won ? "🚀 MENU INVADERS CLEARED — BANKED " + fi.banked : "🚀 MENU INVADERS OVER — BANKED " + fi.banked) + '</div><div class="verdict-sub">TABLE RESUMES</div>');
   AudioFX.resumeMusic();
   renderNextButton();
 }
@@ -12568,8 +12595,8 @@ function fiMidGameEnd(won){
   fi.mid = false;
   fiShow(false);
   showScreen("table");
-  if (won) addScore(fi.banked, "TURD INVADERS BANKED", "banked " + fi.banked + " from the bums");
-  setVerdict('<div class="verdict-line ' + (won ? "win" : "lose") + '">' + (won ? "🍆 TURD INVADERS BANKED — " + fi.banked : "🍆 TURD INVADERS OVER — BANKED " + fi.banked) + '</div><div class="verdict-sub">TABLE RESUMES</div>');
+  if (won) addScore(fi.banked, "MENU INVADERS BANKED", "banked " + fi.banked + " from the menu");
+  setVerdict('<div class="verdict-line ' + (won ? "win" : "lose") + '">' + (won ? "🚀 MENU INVADERS BANKED — " + fi.banked : "🚀 MENU INVADERS OVER — BANKED " + fi.banked) + '</div><div class="verdict-sub">TABLE RESUMES</div>');
   AudioFX.resumeMusic();
   renderNextButton();
   try { updateBonusPill(); } catch(e){}
@@ -12589,12 +12616,12 @@ function maybeTriggerFartInvaders(oldWave){
   if (!offer) return;
   game.fiOffered = true;
   offerBonus("fartinvaders");
-  bonusToast("🍆 TURD INVADERS: THE SEWERS HAVE OPENED. FINISH THE ROUND…");
+  bonusToast("🚀 MENU INVADERS: THE SEWERS HAVE OPENED. FINISH THE ROUND…");
   try { updateBonusPill(); } catch(e){}
 }
 function fiSubUpdate(){
   const sub = el("fiSub");
-  if (sub) sub.textContent = "SLIDE TO STEER THE COCK CANNON. BLAST THE TURD ARMY. BANK & WALK TO CASH OUT.";
+  if (sub) sub.textContent = "SLIDE TO STEER THE CANNON. BLAST THE MENU ARMY. BANK & WALK TO CASH OUT.";
 }
 function openFartInvaders(){
   const m = getFartMeter();
@@ -13100,6 +13127,35 @@ el("psBack").addEventListener("click", () => {
   s.addEventListener("pointercancel", () => { holding = false; foRelease(); });
   // mouse-only leave-cancel (touch keep-hold while finger drifts)
   s.addEventListener("pointerleave", e => { if (e.pointerType === "mouse"){ holding = false; foRelease(); } });
+})();
+
+// Quiz, Carpet Match and Gents shipped a WALK AWAY button with no handler at all: the round could
+// only be left by waiting out the timer or answering / tapping through to the end. Each one now ends
+// the round and returns to the table, paying out on the same rule that game already uses at timeout.
+function qzWalkAway(){
+  AudioFX.click();
+  if (!qz.on || qz.done) return;
+  qz.done = true;
+  qzEnd(qz.bank);
+}
+function c3WalkAway(){
+  AudioFX.click();
+  if (!c3.on || c3.done) return;
+  c3.done = true;
+  c3End(c3.score >= 800 ? 700 : (c3.score >= 500 ? 350 : 0));
+}
+function gtWalkAway(){
+  AudioFX.click();
+  if (!gt.on || gt.done) return;
+  gt.done = true;
+  gtEnd(gt.served >= 5 ? 400 : 0);
+}
+(function wireBonusExits(){
+  const pairs = [["qzBack", qzWalkAway], ["c3Back", c3WalkAway], ["gtBack", gtWalkAway]];
+  for (const [id, fn] of pairs) {
+    const b = el(id);
+    if (b) b.addEventListener("click", fn);
+  }
 })();
 
 el("bonusBack").addEventListener("click", () => { AudioFX.click(); closeBonus(); });
@@ -13908,7 +13964,7 @@ startArcadeRunForPlayer = function(player){
   const SKILLS = {
     fartoff:       { name: "FART OFF",        emoji: "💨", desc: "Charge a rip on the bar tap. Beat THE SPOONS' blow for points. STREAK ×4 = LANDLORD ATTACK." },
     bogroll:       { name: "BOG ROLL",        emoji: "🧻", desc: "Win waves to fill the roll. Full roll = CUBICLE ROLL jackpot spin.", },
-    fartinvaders:  { name: "FART INVADERS",   emoji: "🚀", desc: "One life. Slide the cock cannon and blast the turd army before they land. Wave clear = BUM ATTACK." },
+    fartinvaders:  { name: "MENU INVADERS",   emoji: "🚀", desc: "One life. Slide the cannon and blast the menu army before they land. Wave clear = bonus points." },
     whacka:        { name: "WHACKA DRUNK",    emoji: "🍺", desc: "Whack the lads as they pop from behind the bar. Wave clear = DOOR DUTY." },
     bogwall:       { name: "BOG WALL",        emoji: "✍️", desc: "Ink graffiti on the cubicle wall before the timer dies. Landlord bust-in ends it. WAVE CLEAR = WALL ART." },
     pintstack:     { name: "PINT STACK",      emoji: "🥛", desc: "Catch falling pints and stack the tray. Wobble physics, drunk leans. CLEAR = TRAY TOWER." },
@@ -13920,9 +13976,11 @@ startArcadeRunForPlayer = function(player){
     const src = document.getElementById(id);
     return src ? src.innerHTML : "";
   }
+  let sheetKey = null;
   function openSheet(key){
     const s = SKILLS[key];
     if (!s) return;
+    sheetKey = key;
     const el = document.getElementById("skillSheet");
     if (!el) return;
     document.getElementById("ssEmoji").textContent = s.emoji;
@@ -13938,6 +13996,26 @@ startArcadeRunForPlayer = function(player){
     const el = document.getElementById("skillSheet");
     if (el) el.classList.add("hidden");
   }
+  // The sheet used to be a dead end: description and pips, no way to play. The chips are the
+  // only visible entry point to the mini-games, so a tap that leads nowhere reads as "broken".
+  const LAUNCH = {
+    fartoff:      () => { foMidGameStart(); },
+    bogroll:      () => { brMidGameStart(); },
+    fartinvaders: () => { fiMidGameStart(); },
+    whacka:       () => { whacka.mid = true; whackaStart(); },
+    bogwall:      () => { bwMidGameStart(); },
+    pintstack:    () => { ps.mid = true; pintstackStart(); },
+    crapman:      () => { cm.mid = true; crapmanStart(); }
+  };
+  const playBtn = document.getElementById("skillSheetPlay");
+  if (playBtn) playBtn.addEventListener("click", function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    const k = sheetKey;
+    closeSheet();
+    if (!k || !LAUNCH[k]) return;
+    try { AudioFX.unlock(); AudioFX.click(); } catch(e){}
+    try { LAUNCH[k](); } catch(e){ console.warn("mini-game launch failed:", k, e); }
+  });
   document.addEventListener("click", function(ev){
     const chip = ev.target.closest && ev.target.closest(".skill-chip");
     if (chip){ ev.preventDefault(); ev.stopPropagation(); openSheet(chip.getAttribute("data-skill")); return; }
@@ -13960,6 +14038,11 @@ startArcadeRunForPlayer = function(player){
   window._skillSheetDebug = openSheet;
 })();
 
+
+// r111: PWA offline — pub signal is shite; network-first HTML, cache-first everything else
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", () => { try { navigator.serviceWorker.register("sw.js"); } catch(e){} });
+}
 </script>
   
 </body>

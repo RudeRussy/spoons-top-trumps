@@ -1,0 +1,12 @@
+{
+  "name": "Spoons Top Trumps ARCADE",
+  "short_name": "Spoons TT",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b0e12",
+  "theme_color": "#0b0e12",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
