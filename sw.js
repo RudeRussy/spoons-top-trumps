@@ -1,6 +1,6 @@
 // r111 PWA offline shell. HTML = network-first (build stamps must stay fresh);
 // everything else = cache-first with runtime fill. SFX are cached lazily on first play.
-var CACHE = "spoons-r111";
+var CACHE = "spoons-r112";
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(["./", "./index.html", "./manifest.webmanifest"]); }).then(function(){ return self.skipWaiting(); }));
 });
